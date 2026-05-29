@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R2 Group — A World of Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f7f5f0;
+      --cream-dark: #ede9e0;
+      --charcoal: #1a1a1a;
+      --charcoal-mid: #333333;
+      --charcoal-light: #555555;
+      --gold: #b8962e;
+      --gold-light: #d4af58;
+      --white: #ffffff;
+      --motors: #1a3a5c;
+      --electronics: #1a4a3a;
+      --realty: #4a2c1a;
+      --beauty: #5c1a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247, 245, 240, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      height: 120px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-crop {
+      overflow: hidden;
+      width: 148px;
+      height: 100px;
+      flex-shrink: 0;
+    }
+    .nav-logo-crop img {
+      width: 276px;
+      height: 276px;
+      max-width: none;
+      margin-left: -65px;
+      margin-top: -79px;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .logo-fallback span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--charcoal-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .nav-cta {
+      background: var(--charcoal);
+      color: var(--cream) !important;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--charcoal-light);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 60px;
+    }
+
+    .hero-card {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-card:hover img { transform: scale(1.05); }
+
+    .hero-card-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 16px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--charcoal);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dark);
+      padding: 0 40px;
+    }
+
+    .ticker-item span {
+      color: var(--gold);
+      margin-right: 40px;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 40px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--charcoal);
+      margin-bottom: 20px;
+    }
+
+    .section-text {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--charcoal-light);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .value-card {
+      padding: 24px;
+      background: var(--cream);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .value-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .value-card p {
+      font-size: 13px;
+      color: var(--charcoal-light);
+      line-height: 1.6;
+    }
+
+    .about-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--cream-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 60px;
+    }
+
+    .stat {
+      background: var(--white);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal-light);
+    }
+
+    /* ── DIVISIONS ── */
+    #divisions {
+      background: var(--cream);
+    }
+
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .division-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+    }
+
+    .division-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .division-card:hover img { transform: scale(1.05); }
+
+    .division-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+      transition: background 0.3s;
+    }
+
+    .division-card:hover .division-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .division-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .division-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .division-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .division-card:hover .division-desc { max-height: 100px; }
+
+    /* ── MOTORS ── */
+    #motors { background: var(--white); }
+
+    .motors-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .brands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .brand-pill {
+      padding: 8px 16px;
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--charcoal-mid);
+      transition: all 0.2s;
+    }
+
+    .brand-pill:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+      border-color: var(--charcoal);
+    }
+
+    .motors-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: sticky;
+      top: 100px;
+    }
+
+    .motors-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--charcoal);
+      text-decoration: none;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .cta-link:hover { color: var(--gold); }
+
+    /* ── ELECTRONICS ── */
+    #electronics { background: var(--charcoal); color: var(--cream); }
+
+    #electronics .section-title { color: var(--cream); }
+    #electronics .section-text { color: rgba(247,245,240,0.7); }
+
+    .electronics-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .elec-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .elec-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .retailer-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .retailer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(247,245,240,0.8);
+    }
+
+    .retailer-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-pill-dark {
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(247,245,240,0.85);
+    }
+
+    /* ── REALTY ── */
+    #realty { background: var(--cream); }
+
+    .realty-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .realty-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+
+    .realty-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .service-card {
+      padding: 24px;
+      background: var(--white);
+      border-radius: 8px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .service-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .service-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--charcoal-light);
+      line-height: 1.6;
+    }
+
+    /* ── BEAUTY ── */
+    #beauty { background: var(--white); }
+
+    .beauty-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .beauty-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      order: 2;
+    }
+
+    .beauty-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .beauty-content { order: 1; }
+
+    .beauty-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--cream);
+      border-radius: 8px;
+    }
+
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+    }
+
+    .pillar h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .pillar p {
+      font-size: 13px;
+      color: var(--charcoal-light);
+      line-height: 1.6;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--charcoal);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    #contact .section-title { color: var(--cream); }
+    #contact .section-text {
+      color: rgba(247,245,240,0.65);
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .contact-email:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo img {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247,245,240,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(247,245,240,0.3);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      #hero { padding: 100px 24px 60px; }
+      .hero-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .motors-layout, .electronics-layout,
+      .realty-layout, .beauty-layout { grid-template-columns: 1fr; gap: 40px; }
+      .beauty-img { order: 0; }
+      .motors-img { position: static; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .divisions-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-crop">
+          <img
+            src="https://www.r2-group.cl/logo.png"
+            alt="R2 Group"
+            onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='block';"
+          />
+        </div>
+        <div class="logo-fallback" style="display:none;">
+          R2 GROUP
+          <span>A WORLD OF BUSINESS</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#motors">Motors</a></li>
+        <li><a href="#electronics">Electronics</a></li>
+        <li><a href="#realty">Real Estate</a></li>
+        <li><a href="#beauty">Beauty</a></li>
+        <li><a href="#contact" class="nav-cta">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">Santiago, Chile · Holding Empresarial</div>
+    <h1 class="hero-title">
+      Un mundo de<br /><em>negocios</em> en<br />cada industria
+    </h1>
+    <p class="hero-sub">
+      R2 Group es un holding diversificado con presencia en importación, distribución retail, bienes raíces y belleza. Cuatro divisiones. Una visión.
+    </p>
+
+    <div class="hero-grid fade-in">
+      <a href="#motors" class="hero-card">
+        <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600&q=80" alt="Motors" loading="lazy" />
+        <div class="hero-card-label">Motors ↓</div>
+      </a>
+      <a href="#electronics" class="hero-card">
+        <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600&q=80" alt="Electronics" loading="lazy" />
+        <div class="hero-card-label">Electronics ↓</div>
+      </a>
+      <a href="#realty" class="hero-card">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Real Estate" loading="lazy" />
+        <div class="hero-card-label">Real Estate ↓</div>
+      </a>
+      <a href="#beauty" class="hero-card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&q=80" alt="Beauty & Wellness" loading="lazy" />
+        <div class="hero-card-label">Beauty & Wellness ↓</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item"><span>Motors</span>Michelin · MT Helmets · Airoh · NEXX · Caberg · Shad · Richa · Seventy Degrees · Midland · Interphone · Nils</span>
+      <span class="ticker-item"><span>Electronics</span>Daewoo TV · LG · Mabe · Distribución Retail Nacional</span>
+      <span class="ticker-item"><span>Real Estate</span>Compra · Venta · Administración · Asesoría</span>
+      <span class="ticker-item"><span>Beauty & Wellness</span>Importación · Distribución Omnicanal · Marcas Internacionales</span>
+      <span class="ticker-item"><span>Motors</span>Michelin · MT Helmets · Airoh · NEXX · Caberg · Shad · Richa · Seventy Degrees · Midland · Interphone · Nils</span>
+      <span class="ticker-item"><span>Electronics</span>Daewoo TV · LG · Mabe · Distribución Retail Nacional</span>
+      <span class="ticker-item"><span>Real Estate</span>Compra · Venta · Administración · Asesoría</span>
+      <span class="ticker-item"><span>Beauty & Wellness</span>Importación · Distribución Omnicanal · Marcas Internacionales</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="fade-in">
+          <div class="section-tag">Quiénes Somos</div>
+          <h2 class="section-title">Holding diversificado con base en Santiago</h2>
+          <p class="section-text">
+            R2 Group es un grupo empresarial chileno con operaciones en cuatro industrias estratégicas. Importamos y distribuimos marcas internacionales de primer nivel, desarrollamos el mercado inmobiliario y llevamos productos de calidad a los consumidores a través de múltiples canales.
+          </p>
+          <div class="about-values">
+            <div class="value-card">
+              <h4>Marcas de Clase Mundial</h4>
+              <p>Representamos marcas internacionales líderes en cada categoría donde operamos.</p>
+            </div>
+            <div class="value-card">
+              <h4>Distribución Nacional</h4>
+              <p>Red de distribución retail que cubre todo el territorio chileno.</p>
+            </div>
+            <div class="value-card">
+              <h4>Visión Omnicanal</h4>
+              <p>Presencia en canales físicos y digitales para maximizar el alcance al consumidor.</p>
+            </div>
+            <div class="value-card">
+              <h4>Diversificación</h4>
+              <p>Cuatro divisiones que generan resiliencia y oportunidades de crecimiento sostenido.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-img fade-in">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="R2 Group Santiago" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="stats-row fade-in">
+        <div class="stat">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Divisiones</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">11+</div>
+          <div class="stat-label">Marcas Motors</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Marcas Electro</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">CL</div>
+          <div class="stat-label">Santiago, Chile</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section id="divisions">
+    <div class="section-inner">
+      <div class="section-tag">Nuestras Divisiones</div>
+      <h2 class="section-title">Cuatro industrias.<br />Una visión.</h2>
+      <div class="divisions-grid fade-in">
+        <div class="division-card">
+          <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=800&q=80" alt="Motors" loading="lazy" />
+          <div class="division-overlay">
+            <div class="division-label">División</div>
+            <div class="division-name">Motors</div>
+            <div class="division-desc">Importación y distribución de equipamiento para motos de las principales marcas internacionales.</div>
+          </div>
+        </div>
+        <div class="division-card">
+          <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=800&q=80" alt="Electronics" loading="lazy" />
+          <div class="division-overlay">
+            <div class="division-label">División</div>
+            <div class="division-name">Electronics</div>
+            <div class="division-desc">Distribución de electrodomésticos y electrónica de consumo a cadenas retail en todo Chile.</div>
+          </div>
+        </div>
+        <div class="division-card">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Real Estate" loading="lazy" />
+          <div class="division-overlay">
+            <div class="division-label">División</div>
+            <div class="division-name">Real Estate</div>
+            <div class="division-desc">Adquisición y remodelación de propiedades, más portafolio de arriendo propio del grupo.</div>
+          </div>
+        </div>
+        <div class="division-card">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80" alt="Beauty & Wellness" loading="lazy" />
+          <div class="division-overlay">
+            <div class="division-label">División</div>
+            <div class="division-name">Beauty & Wellness</div>
+            <div class="division-desc">Importación y distribución omnicanal de marcas internacionales de belleza y bienestar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTORS -->
+  <section id="motors">
+    <div class="section-inner">
+      <div class="motors-layout">
+        <div class="fade-in">
+          <div class="section-tag">División Motors</div>
+          <h2 class="section-title">Equipamiento premium para el mundo de las motos</h2>
+          <p class="section-text">
+            Importamos y distribuimos las marcas más reconocidas del mundo en cascos, vestimenta, accesorios y neumáticos para motociclistas en Chile. Nuestro portafolio reúne lo mejor de Europa y el mercado global.
+          </p>
+          <div class="brands-grid">
+            <span class="brand-pill">Michelin</span>
+            <span class="brand-pill">MT Helmets</span>
+            <span class="brand-pill">Airoh</span>
+            <span class="brand-pill">NEXX</span>
+            <span class="brand-pill">Caberg</span>
+            <span class="brand-pill">Shad</span>
+            <span class="brand-pill">Richa</span>
+            <span class="brand-pill">Seventy Degrees</span>
+            <span class="brand-pill">Midland</span>
+            <span class="brand-pill">Interphone</span>
+            <span class="brand-pill">Nils</span>
+          </div>
+          <a href="https://www.bikesport.cl" target="_blank" class="cta-link">
+            Ver tiendas Bikesport →
+          </a>
+        </div>
+        <div class="motors-img fade-in">
+          <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=800&q=80" alt="Motors - Honda" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELECTRONICS -->
+  <section id="electronics">
+    <div class="section-inner">
+      <div class="electronics-layout">
+        <div class="elec-img fade-in">
+          <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?w=800&q=80" alt="Electronics" loading="lazy" />
+        </div>
+        <div class="fade-in">
+          <div class="section-tag" style="color: var(--gold-light);">División Electronics</div>
+          <h2 class="section-title">Distribución retail nacional de electrónica</h2>
+          <p class="section-text">
+            Somos distribuidores de marcas líderes en electrónica de consumo y electrodomésticos, con cobertura en las principales cadenas de retail a lo largo de todo Chile.
+          </p>
+          <div class="brands-grid" style="margin-top: 24px;">
+            <span class="brand-pill-dark">Daewoo TV</span>
+            <span class="brand-pill-dark">LG</span>
+            <span class="brand-pill-dark">Mabe</span>
+          </div>
+          <div class="retailer-list" style="margin-top: 28px;">
+            <div class="retailer-item">Cadenas de retail nacionales</div>
+            <div class="retailer-item">Tiendas departamentales</div>
+            <div class="retailer-item">Distribución a lo largo de Chile</div>
+            <div class="retailer-item">Canal moderno y tradicional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALTY -->
+  <section id="realty">
+    <div class="section-inner">
+      <div class="realty-layout">
+        <div class="realty-img fade-in">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Real Estate" loading="lazy" />
+        </div>
+        <div class="fade-in">
+          <div class="section-tag">División Real Estate</div>
+          <h2 class="section-title">Adquisición y revalorización de propiedades</h2>
+          <p class="section-text">
+            R2 Group adquiere propiedades con potencial de revalorización, las remodela y las incorpora al portafolio del grupo. También administramos un conjunto de propiedades en arriendo que forman parte de nuestros activos permanentes.
+          </p>
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon">🏗️</div>
+              <h4>Adquisición</h4>
+              <p>Identificamos y compramos propiedades con alto potencial de revalorización en Santiago.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">🔨</div>
+              <h4>Remodelación</h4>
+              <p>Intervenimos las propiedades adquiridas para aumentar su valor y estándar.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">🔑</div>
+              <h4>Arriendo</h4>
+              <p>Administramos un portafolio de propiedades en arriendo como activos del grupo.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">📈</div>
+              <h4>Portafolio</h4>
+              <p>Gestión estratégica de activos inmobiliarios para el crecimiento del holding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAUTY -->
+  <section id="beauty">
+    <div class="section-inner">
+      <div class="beauty-layout">
+        <div class="beauty-content fade-in">
+          <div class="section-tag">División Beauty & Wellness</div>
+          <h2 class="section-title">Marcas internacionales de belleza en Chile</h2>
+          <p class="section-text">
+            R2 Group importa y distribuye marcas internacionales reconocidas de belleza y bienestar, llevándolas al consumidor chileno a través de todos los canales disponibles — físicos y digitales.
+          </p>
+          <div class="beauty-pillars">
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <div>
+                <h4>Importación Directa</h4>
+                <p>Traemos marcas con trayectoria y reconocimiento internacional, seleccionadas por su calidad y propuesta diferenciadora.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <div>
+                <h4>Distribución Omnicanal</h4>
+                <p>Presencia en tiendas físicas, e-commerce y marketplaces para alcanzar al consumidor donde esté.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <div>
+                <h4>Mercado en Expansión</h4>
+                <p>Chile representa una oportunidad única para marcas premium de cuidado personal con alta demanda y consumidor sofisticado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="beauty-img fade-in">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&q=80" alt="Beauty & Wellness" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-tag" style="color: var(--gold-light);">Contacto</div>
+      <h2 class="section-title fade-in">¿Interesado en trabajar<br />con nosotros?</h2>
+      <p class="section-text fade-in">
+        Ya sea para negocios, distribución, representación de marcas o consultas sobre nuestras divisiones — escríbenos y te respondemos a la brevedad.
+      </p>
+      <a href="mailto:contacto@r2-group.cl" class="contact-email fade-in">
+        contacto@r2-group.cl
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img
+          src="https://www.r2-group.cl/logo.png"
+          alt="R2 Group"
+          style="filter: invert(1) brightness(0.85);"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="footer-logo-text" style="display:none;">R2 Group</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#motors">Motors</a></li>
+        <li><a href="#electronics">Electronics</a></li>
+        <li><a href="#realty">Real Estate</a></li>
+        <li><a href="#beauty">Beauty</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <div class="footer-copy">© 2025 R2 Group · Santiago, Chile</div>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
